@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-yorishiro
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.yorishironetworkawai.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/app-yorishiro")
+  (:iri-base "https://itonami.cloud/ns/yorishiro-network-awai#")
+
+  (class :yorishiro-network-awai/YorishiroScopeArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:yorishiro-network-awai/DomainGovernedArtifact])
+    (:primary-key :yorishiro-network-awai/entityId)
+    (:required [:yorishiro-network-awai/entityId :yorishiro-network-awai/scopeName :yorishiro-network-awai/wasmPath :yorishiro-network-awai/provenancePath :yorishiro-network-awai/publicationPath :yorishiro-network-awai/compiledAt :yorishiro-network-awai/isActive])
+    (:invariant "Every ScopeArtifactSForm must reference a valid provenance.edn and publication.edn pair; a scope artifact without both is considered unregis")
+    (:meaning "governs the structural contract for compiled WASM scope publications"))
+
+  (class :yorishiro-network-awai/KotobaRegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:yorishiro-network-awai/DomainGovernedArtifact])
+    (:primary-key :yorishiro-network-awai/entityId)
+    (:required [:yorishiro-network-awai/entityId :yorishiro-network-awai/formName :yorishiro-network-awai/schemaVersion :yorishiro-network-awai/typeScriptPath :yorishiro-network-awai/registryPath :yorishiro-network-awai/lastValidatedAt :yorishiro-network-awai/isDeprecated])
+    (:invariant "A KotobaTypeSForm must have a corresponding TypeScript type definition in kotoba/src/types.ts and a registry mapping in kotoba/src/registry.")
+    (:meaning "defines the typed schema surface that Kotoba S-forms expose to appview consumers"))
+
+  (class :yorishiro-network-awai/ProviderFlowDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:yorishiro-network-awai/DomainGovernedArtifact])
+    (:primary-key :yorishiro-network-awai/entityId)
+    (:required [:yorishiro-network-awai/entityId :yorishiro-network-awai/providerSlug :yorishiro-network-awai/flowEntryPoint :yorishiro-network-awai/runnerEntryPoint :yorishiro-network-awai/stagingTestPath :yorishiro-network-awai/vaultEndpoint :yorishiro-network-awai/maxRetryCount])
+    (:invariant "A ProviderFlowSForm must declare flow.ts, runner.ts, and staging-test.ts entry points; any missing entry point invalidates the flow definiti")
+    (:meaning "encapsulates the declarative orchestration contract for provider staging and submission pipelines"))
+
+  (class :yorishiro-network-awai/AppviewDeployment
+    (:extends [:kotoba/Resource])
+    (:implements [:yorishiro-network-awai/DomainGovernedArtifact])
+    (:primary-key :yorishiro-network-awai/entityId)
+    (:required [:yorishiro-network-awai/entityId :yorishiro-network-awai/deploymentSlug :yorishiro-network-awai/scopeArtifactId :yorishiro-network-awai/wranglerConfigPath :yorishiro-network-awai/svelteRoutePath :yorishiro-network-awai/xrpcServerPath :yorishiro-network-awai/deployedAt])
+    (:invariant "An AppviewDeploymentSForm must be linked to exactly one YorishiroScopeArtifact and must have a valid wrangler.jsonc configuration.")
+    (:meaning "governs the deployment lifecycle of SvelteKit views serving Yorishiro scopes via XRPC"))
+
+  (class :yorishiro-network-awai/KotodamaManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:yorishiro-network-awai/DomainGovernedArtifact])
+    (:primary-key :yorishiro-network-awai/entityId)
+    (:required [:yorishiro-network-awai/entityId :yorishiro-network-awai/manifestPath :yorishiro-network-awai/linkedScopeArtifactId :yorishiro-network-awai/linkedDeploymentId :yorishiro-network-awai/contractVersion :yorishiro-network-awai/lastSyncedAt])
+    (:invariant "A KotodamaManifestSForm must reference both a valid KotobaRegistryEntry and an AppviewDeployment; orphaned manifest references are rejected")
+    (:meaning "binds semantic contracts between Kotoba S-forms and appview deployments"))
+
+  (class :yorishiro-network-awai/VaultAccessRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:yorishiro-network-awai/DomainGovernedArtifact])
+    (:primary-key :yorishiro-network-awai/entityId)
+    (:required [:yorishiro-network-awai/entityId :yorishiro-network-awai/providerSlug :yorishiro-network-awai/flowDefinitionId :yorishiro-network-awai/accessTimestamp :yorishiro-network-awai/operationType :yorishiro-network-awai/isAuthorized])
+    (:invariant "A VaultAccessSForm must be associated with exactly one ProviderFlowDefinition and must record an isAuthorized boolean; unauthorized access w")
+    (:meaning "tracks and constrains credential access operations within provider flows"))
+
+  (relation :yorishiro-network-awai/scopeHasAppview
+    (:from :yorishiro-network-awai/YorishiroScopeArtifact)
+    (:to :yorishiro-network-awai/AppviewDeployment)
+    (:foreign-key :yorishiro-network-awai/entityId))
+
+  (relation :yorishiro-network-awai/appviewHasKotodamaManifest
+    (:from :yorishiro-network-awai/AppviewDeployment)
+    (:to :yorishiro-network-awai/KotodamaManifest)
+    (:foreign-key :yorishiro-network-awai/entityId))
+
+  (relation :yorishiro-network-awai/kotodamaManifestBindsSform
+    (:from :yorishiro-network-awai/KotodamaManifest)
+    (:to :yorishiro-network-awai/KotobaRegistryEntry)
+    (:foreign-key :yorishiro-network-awai/entityId))
+
+  (relation :yorishiro-network-awai/providerFlowExecutedBy
+    (:from :yorishiro-network-awai/ProviderFlowDefinition)
+    (:to :yorishiro-network-awai/VaultAccessRecord)
+    (:foreign-key :yorishiro-network-awai/entityId))
+
+  (relation :yorishiro-network-awai/providerFlowTargetsScope
+    (:from :yorishiro-network-awai/ProviderFlowDefinition)
+    (:to :yorishiro-network-awai/YorishiroScopeArtifact)
+    (:foreign-key :yorishiro-network-awai/entityId))
+
+  (action :yorishiro-network-awai/publish-scope-artifact
+    (:target :yorishiro-network-awai/YorishiroScopeArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a newly compiled WASM scope artifact, validates its provenance chain, and marks it as active in the registry."))
+
+  (action :yorishiro-network-awai/validate-kotoba-sform
+    (:target :yorishiro-network-awai/KotobaRegistryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the vitest suite against a Kotoba S-form definition to verify type contract integrity and updates the lastValidatedAt timestamp."))
+
+  (action :yorishiro-network-awai/deploy-appview
+    (:target :yorishiro-network-awai/AppviewDeployment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Pushes a SvelteKit application view to Cloudflare Workers via wrangler, linking it to its target scope artifact and updating deployment status."))
+
+  (action :yorishiro-network-awai/sync-kotodama-manifest
+    (:target :yorishiro-network-awai/KotodamaManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-synchronizes the kotodama.jsonld manifest against the current Kotoba registry and appview deployment state, updating contractVersion if drift is detected."))
+
+  (action :yorishiro-network-awai/authorize-vault-access
+    (:target :yorishiro-network-awai/VaultAccessRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates vault policy for a provider flow's credential request and records the authorization decision with timestamp."))
+
+)

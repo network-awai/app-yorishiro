@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-yorishiro-v1",
+  "ontologyApiName": "networkAwaiAppYorishiro",
+  "ontologySha256": "b8a9eb500b03a7fea96ee8cfe95769a8f46b12f04c8987f102a53a706d5465b3",
+  "ontologyMetadataSha256": "f5829ee07f8402e17f72e33b98b7e1c814ad75e187d596d60b66dbc5b7701faf",
+  "sdkTreeSha256": "c46105e8021558a1b55b9492aefafbff46e2c8cd4fff8bc1961980c537921b00",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "240084b7d001fbe5fe68789479d13ae3d8ed12a51c42474ff2b1d5866532412b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "090f612f33c19988ed52dde188ec91b72265fc2b1b0ffddf44d4968f72f50be1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f4906b47cc3f6b472be7a9adcb3e3c19017025fa2e086d1e66f09d87f38c6613"
+    },
+    {
+      "path": "sdk/ontology/actions/authorizeVaultAccess.ts",
+      "sha256": "1a78a295439d5d7f002edbf9de7184da42f570781ad1b20ccc8165d78844e9bf"
+    },
+    {
+      "path": "sdk/ontology/actions/deployAppview.ts",
+      "sha256": "55c7991fb72b31d1f9bbe70d1f409ad79bcfa658bdd7854ae60b31f6887d57c7"
+    },
+    {
+      "path": "sdk/ontology/actions/publishScopeArtifact.ts",
+      "sha256": "691d4e8d637f8628ecfda920bee4bcf4be7012f2781d1676ab53921fe03ac663"
+    },
+    {
+      "path": "sdk/ontology/actions/syncKotodamaManifest.ts",
+      "sha256": "586801687c65846501b0e7110aaf321a1a363cfe78bdb062e71853a5524476de"
+    },
+    {
+      "path": "sdk/ontology/actions/validateKotobaSform.ts",
+      "sha256": "be7ef38a4445708433619d34776530e2a83420802be8b90fb77a87c77d703699"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "2fe228e6e7584bb27fb0c4c9ea3bab43c234a67b665118134958067c310a5175"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "76570395e9712436757403c43e608e934795dde25e2968dfd5a60f54192340d3"
+    },
+    {
+      "path": "sdk/ontology/objects/AppviewDeployment.ts",
+      "sha256": "8147497018b86c8c671f6076a8d2c1ef95781546a85003e50d0b4fce99cb9eec"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaRegistryEntry.ts",
+      "sha256": "ed3eee637492e16514a35d698783f6bb14918efa1ccbe5be2ed503da95c87290"
+    },
+    {
+      "path": "sdk/ontology/objects/KotodamaManifest.ts",
+      "sha256": "9dc27ff6384529a0728e212cbe1c7c1605752eb2aa2b53fa7ca986e3088f7264"
+    },
+    {
+      "path": "sdk/ontology/objects/ProviderFlowDefinition.ts",
+      "sha256": "0c1f5b5ff02445d581b5635f7695c1542a7bf1d8546c8c45022edba4f4ccc22d"
+    },
+    {
+      "path": "sdk/ontology/objects/VaultAccessRecord.ts",
+      "sha256": "f2c1d41edac4df379b96a54af02cdff38bba8a20a53e76acecd2c28944ec27d1"
+    },
+    {
+      "path": "sdk/ontology/objects/YorishiroScopeArtifact.ts",
+      "sha256": "622dc4b29301b4c4819ae4dd89fceb1a418599ab055e2ce4c773232c43120a99"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
