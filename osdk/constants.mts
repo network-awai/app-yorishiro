@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "network-awai/app-yorishiro" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.network-awai-app-yorishiro-v1" as const;
-export const ONTOLOGY_NAMESPACE = "network.awai.yorishironetworkawai" as const;
+export const ONTOLOGY_NAMESPACE = "network.awai.yorishiroscopegovernance" as const;
 export const ONTOLOGY_API_NAME = "networkAwaiAppYorishiro" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Yorishiro Network Artifact Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the Yorishiro wave-2 network-awai product: scope artifacts, Kotoba S-form registry entries, provider flows, and appview deployments that together govern WASM-compiled scope publications a" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/yorishiro-network-awai-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Yorishiro Scope Governance" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for governing WASM scope artifacts, provider flows, Kotodama manifests, and vault access across the network-awai/app-yorishiro deployment pipeline." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "yorishiroScopeGovernanceToRepositoryAnchor",
+    "fromObject": "YorishiroScopeArtifact",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "yorishiroScopeGovernanceToCanonicalParent",
+    "fromObject": "YorishiroScopeArtifact",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 4 as const;
+export const SDK_PACKAGE_NAME = "@itonami/yorishiro-scope-governance-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -18,31 +40,31 @@ export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
   "YorishiroScopeArtifact": "entityId",
-  "KotobaRegistryEntry": "entityId",
   "ProviderFlowDefinition": "entityId",
-  "AppviewDeployment": "entityId",
   "KotodamaManifest": "entityId",
-  "VaultAccessRecord": "entityId"
+  "AppviewDeployment": "entityId",
+  "VaultAccessRecord": "entityId",
+  "KotobaRegistryEntry": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "publish-scope-artifact": {
     "objectType": "YorishiroScopeArtifact",
     "primaryKey": "entityId"
   },
-  "validate-kotoba-sform": {
-    "objectType": "KotobaRegistryEntry",
+  "sync-kotodama-manifest": {
+    "objectType": "KotodamaManifest",
     "primaryKey": "entityId"
   },
   "deploy-appview": {
     "objectType": "AppviewDeployment",
     "primaryKey": "entityId"
   },
-  "sync-kotodama-manifest": {
-    "objectType": "KotodamaManifest",
-    "primaryKey": "entityId"
-  },
   "authorize-vault-access": {
     "objectType": "VaultAccessRecord",
+    "primaryKey": "entityId"
+  },
+  "validate-kotoba-sform": {
+    "objectType": "KotodamaManifest",
     "primaryKey": "entityId"
   }
 } as const;

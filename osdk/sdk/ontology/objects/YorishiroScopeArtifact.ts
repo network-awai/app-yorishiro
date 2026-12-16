@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AppviewDeployment } from './AppviewDeployment.js';
-import type { ProviderFlowDefinition } from './ProviderFlowDefinition.js';
+import type { KotodamaManifest } from './KotodamaManifest.js';
+import type { KotobaRegistryEntry } from './KotobaRegistryEntry.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,32 +20,40 @@ import type {
 
 export namespace YorishiroScopeArtifact {
   export type PropertyKeys =
-    | 'compiledAt'
+    | 'artifactDigest'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'provenancePath'
-    | 'publicationPath'
-    | 'scopeName'
+    | 'ontologyVerificationState'
+    | 'publicationTimestamp'
+    | 'repositoryAnchorId'
+    | 'scopeVersion'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'wasmPath';
+    | 'validationDigest';
 
   export interface Links {
-    readonly appviewDeployments: AppviewDeployment.ObjectSet;
-    readonly targetingFlow: $SingleLinkAccessor<ProviderFlowDefinition>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly manifests: KotodamaManifest.ObjectSet;
+    readonly mappedRegistryEntry: $SingleLinkAccessor<KotobaRegistryEntry>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompiledAt'
+     *   display name: 'ArtifactDigest'
      */
-    readonly compiledAt: $PropType['timestamp'] | undefined;
+    readonly artifactDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,27 +87,27 @@ export namespace YorishiroScopeArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvenancePath'
+     *   display name: 'PublicationTimestamp'
      */
-    readonly provenancePath: $PropType['string'] | undefined;
+    readonly publicationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationPath'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly publicationPath: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScopeName'
+     *   display name: 'ScopeVersion'
      */
-    readonly scopeName: $PropType['string'] | undefined;
+    readonly scopeVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,12 +120,6 @@ export namespace YorishiroScopeArtifact {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WasmPath'
-     */
-    readonly wasmPath: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -146,7 +150,7 @@ export interface YorishiroScopeArtifact extends $ObjectTypeDefinition {
     strictProps: YorishiroScopeArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'YorishiroScopeArtifact';
-    description: 'A compiled WASM scope artifact published under the aiueos namespace, representing a deterministic scope computation unit.';
+    description: 'A compiled WASM scope artifact published to the aiueos registry for deterministic scope evaluation.';
     displayName: 'Yorishiro Scope Artifact';
     icon: {
       type: 'blueprint';
@@ -155,14 +159,16 @@ export interface YorishiroScopeArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      appviewDeployments: $ObjectMetadata.Link<AppviewDeployment, true>;
-      targetingFlow: $ObjectMetadata.Link<ProviderFlowDefinition, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      manifests: $ObjectMetadata.Link<KotodamaManifest, true>;
+      mappedRegistryEntry: $ObjectMetadata.Link<KotobaRegistryEntry, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,9 +177,15 @@ export interface YorishiroScopeArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompiledAt'
+       *   display name: 'ArtifactDigest'
        */
-      compiledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      artifactDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,27 +219,27 @@ export interface YorishiroScopeArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvenancePath'
+       *   display name: 'PublicationTimestamp'
        */
-      provenancePath: $PropertyDef<'string', 'nullable', 'single'>;
+      publicationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationPath'
+       *   display name: 'RepositoryAnchorId'
        */
-      publicationPath: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScopeName'
+       *   display name: 'ScopeVersion'
        */
-      scopeName: $PropertyDef<'string', 'nullable', 'single'>;
+      scopeVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,12 +252,6 @@ export interface YorishiroScopeArtifact extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WasmPath'
-       */
-      wasmPath: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.YorishiroScopeArtifact';
     status: 'ACTIVE';

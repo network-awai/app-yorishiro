@@ -17,30 +17,56 @@ import type {
 
 export namespace VaultAccessRecord {
   export type PropertyKeys =
+    | 'accessRevoked'
+    | 'accessScope'
+    | 'accessSubject'
     | 'accessTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'flowDefinitionId'
     | 'governanceStatus'
-    | 'isAuthorized'
-    | 'operationType'
-    | 'providerSlug'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly executingFlow: $SingleLinkAccessor<ProviderFlowDefinition>;
+    readonly authorizedFlows: ProviderFlowDefinition.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'AccessRevoked'
+     */
+    readonly accessRevoked: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AccessScope'
+     */
+    readonly accessScope: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AccessSubject'
+     */
+    readonly accessSubject: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'AccessTimestamp'
      */
     readonly accessTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +94,21 @@ export namespace VaultAccessRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FlowDefinitionId'
-     */
-    readonly flowDefinitionId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsAuthorized'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isAuthorized: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operationType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ProviderSlug'
-     */
-    readonly providerSlug: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface VaultAccessRecord extends $ObjectTypeDefinition {
     strictProps: VaultAccessRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VaultAccessRecord';
-    description: 'An audit record of a vault access operation performed by a provider flow, tracking credential retrieval and secret materialization events.';
+    description: 'An audited record of vault access authorization for provider operations.';
     displayName: 'Vault Access Record';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface VaultAccessRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      executingFlow: $ObjectMetadata.Link<ProviderFlowDefinition, false>;
+      authorizedFlows: $ObjectMetadata.Link<ProviderFlowDefinition, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,33 @@ export interface VaultAccessRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'AccessRevoked'
+       */
+      accessRevoked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AccessScope'
+       */
+      accessScope: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AccessSubject'
+       */
+      accessSubject: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'AccessTimestamp'
        */
       accessTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +229,21 @@ export interface VaultAccessRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FlowDefinitionId'
-       */
-      flowDefinitionId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsAuthorized'
+       *   display name: 'OntologyVerificationState'
        */
-      isAuthorized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationType'
+       *   display name: 'RepositoryAnchorId'
        */
-      operationType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ProviderSlug'
-       */
-      providerSlug: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

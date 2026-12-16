@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for network-awai/app-yorishiro
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.yorishiroscopegovernance.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-yorishiro")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 14057)
+    (:md/sha256 "5d4bdd67c8eae192d08199aba8d480a42b29612243b860e207028f36a19fb9ba"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/yorishiro-scope-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 2129)
+    (:md/sha256 "9d8151eb687be736df66505b4cc0791ed064dd466d5937b568ecd8c492aa3391"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "provider/japanpost-enaiyo/README.md")
+    (:md/role :readme)
+    (:md/bytes 4077)
+    (:md/sha256 "13bdc5f2352c67e2dd5e6824c42eab2bd89fcbf0374643ac8a43b9665035c704"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "provider/nuro/README.md")
+    (:md/role :readme)
+    (:md/bytes 5181)
+    (:md/sha256 "33b8d47787f3eb3697f493b733d220535df2a0050a9ee2eabb5f9e39dee70eca"))
+
+)

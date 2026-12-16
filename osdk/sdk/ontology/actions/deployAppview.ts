@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deployAppview {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
-    };
-    deployedAt: {
-      displayName: 'DeployedAt';
-      multiplicity: false;
-      nullable: true;
       type: 'timestamp';
     };
     deploymentSlug: {
@@ -28,6 +28,12 @@ export namespace deployAppview {
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    deploymentTimestamp: {
+      displayName: 'DeploymentTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,14 +59,20 @@ export namespace deployAppview {
       nullable: false;
       type: 'string';
     };
-    scopeArtifactId: {
-      displayName: 'ScopeArtifactId';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    svelteRoutePath: {
-      displayName: 'SvelteRoutePath';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -77,29 +89,25 @@ export namespace deployAppview {
       nullable: false;
       type: 'string';
     };
-    wranglerConfigPath: {
-      displayName: 'WranglerConfigPath';
+    wranglerAccount: {
+      displayName: 'WranglerAccount';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    xrpcServerPath: {
-      displayName: 'XrpcServerPath';
-      multiplicity: false;
-      nullable: true;
       type: 'string';
     };
   };
 
   /**
-   * Pushes a SvelteKit application view to Cloudflare Workers via wrangler, linking it to its target scope artifact and updating deployment status.
+   * Deploys a Svelte/WASM appview to Cloudflare Workers via Wrangler.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deployedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly deploymentSlug: ActionParam.PrimitiveType<'string'>;
+
+    readonly deploymentTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,23 +117,23 @@ export namespace deployAppview {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly scopeArtifactId: ActionParam.PrimitiveType<'string'>;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly svelteRoutePath?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly wranglerConfigPath: ActionParam.PrimitiveType<'string'>;
-
-    readonly xrpcServerPath?: ActionParam.PrimitiveType<'string'> | null;
+    readonly wranglerAccount: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Pushes a SvelteKit application view to Cloudflare Workers via wrangler, linking it to its target scope artifact and updating deployment status.
+     * Deploys a Svelte/WASM appview to Cloudflare Workers via Wrangler.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deployAppview.Params,
@@ -140,30 +148,31 @@ export namespace deployAppview {
 }
 
 /**
- * Pushes a SvelteKit application view to Cloudflare Workers via wrangler, linking it to its target scope artifact and updating deployment status.
+ * Deploys a Svelte/WASM appview to Cloudflare Workers via Wrangler.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [deployedAt]
  * @param {ActionParam.PrimitiveType<"string">} deploymentSlug
+ * @param {ActionParam.PrimitiveType<"timestamp">} deploymentTimestamp
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} scopeArtifactId
- * @param {ActionParam.PrimitiveType<"string">} [svelteRoutePath]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} wranglerConfigPath
- * @param {ActionParam.PrimitiveType<"string">} [xrpcServerPath]
+ * @param {ActionParam.PrimitiveType<"string">} wranglerAccount
  */
 export interface deployAppview extends ActionDefinition<deployAppview.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deployAppview';
-    description: 'Pushes a SvelteKit application view to Cloudflare Workers via wrangler, linking it to its target scope artifact and updating deployment status.';
+    description: 'Deploys a Svelte/WASM appview to Cloudflare Workers via Wrangler.';
     displayName: 'Deploy Appview';
     modifiedEntities: {
       AppviewDeployment: {

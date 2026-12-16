@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace syncKotodamaManifest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contractVersion: {
-      displayName: 'ContractVersion';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -47,29 +47,41 @@ export namespace syncKotodamaManifest {
       nullable: false;
       type: 'string';
     };
-    lastSyncedAt: {
-      displayName: 'LastSyncedAt';
+    manifestDigest: {
+      displayName: 'ManifestDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    manifestValid: {
+      displayName: 'ManifestValid';
       multiplicity: false;
       nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sformVersion: {
+      displayName: 'SformVersion';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    syncTimestamp: {
+      displayName: 'SyncTimestamp';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
-    };
-    linkedDeploymentId: {
-      displayName: 'LinkedDeploymentId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    linkedScopeArtifactId: {
-      displayName: 'LinkedScopeArtifactId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    manifestPath: {
-      displayName: 'ManifestPath';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +98,10 @@ export namespace syncKotodamaManifest {
   };
 
   /**
-   * Re-synchronizes the kotodama.jsonld manifest against the current Kotoba registry and appview deployment state, updating contractVersion if drift is detected.
+   * Synchronizes a kotodama.jsonld manifest with the Kotoba registry and validates S-form conformance.
    */
   export interface Params {
-    readonly contractVersion?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +113,17 @@ export namespace syncKotodamaManifest {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly manifestDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly linkedDeploymentId: ActionParam.PrimitiveType<'string'>;
+    readonly manifestValid?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly linkedScopeArtifactId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly manifestPath: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sformVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly syncTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace syncKotodamaManifest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Re-synchronizes the kotodama.jsonld manifest against the current Kotoba registry and appview deployment state, updating contractVersion if drift is detected.
+     * Synchronizes a kotodama.jsonld manifest with the Kotoba registry and validates S-form conformance.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: syncKotodamaManifest.Params,
@@ -132,29 +148,31 @@ export namespace syncKotodamaManifest {
 }
 
 /**
- * Re-synchronizes the kotodama.jsonld manifest against the current Kotoba registry and appview deployment state, updating contractVersion if drift is detected.
+ * Synchronizes a kotodama.jsonld manifest with the Kotoba registry and validates S-form conformance.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [contractVersion]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
- * @param {ActionParam.PrimitiveType<"string">} linkedDeploymentId
- * @param {ActionParam.PrimitiveType<"string">} linkedScopeArtifactId
- * @param {ActionParam.PrimitiveType<"string">} manifestPath
+ * @param {ActionParam.PrimitiveType<"string">} manifestDigest
+ * @param {ActionParam.PrimitiveType<"boolean">} [manifestValid]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sformVersion
+ * @param {ActionParam.PrimitiveType<"timestamp">} syncTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface syncKotodamaManifest extends ActionDefinition<syncKotodamaManifest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'syncKotodamaManifest';
-    description: 'Re-synchronizes the kotodama.jsonld manifest against the current Kotoba registry and appview deployment state, updating contractVersion if drift is detected.';
+    description: 'Synchronizes a kotodama.jsonld manifest with the Kotoba registry and validates S-form conformance.';
     displayName: 'Sync Kotodama Manifest';
     modifiedEntities: {
       KotodamaManifest: {

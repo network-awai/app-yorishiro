@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/app-yorishiro under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,47 +128,22 @@ export const objYorishiroScopeArtifact = defineObject({
   apiName: "YorishiroScopeArtifact",
   displayName: "Yorishiro Scope Artifact",
   pluralDisplayName: "Yorishiro Scope Artifacts",
-  description: "A compiled WASM scope artifact published under the aiueos namespace, representing a deterministic scope computation unit.",
+  description: "A compiled WASM scope artifact published to the aiueos registry for deterministic scope evaluation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    scopeName: str(),
-    wasmPath: str(),
-    provenancePath: str(),
-    publicationPath: str(),
-    compiledAt: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objKotobaRegistryEntry = defineObject({
-  apiName: "KotobaRegistryEntry",
-  displayName: "Kotoba S-Form Registry Entry",
-  pluralDisplayName: "Kotoba S-Form Registry Entrys",
-  description: "A Kotoba S-form definition registered in the kotoba package, mapping domain concepts to typed schema contracts.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    formName: str(),
-    schemaVersion: str(),
-    typeScriptPath: str(),
-    registryPath: str(),
-    lastValidatedAt: ts(),
-    isDeprecated: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    artifactDigest: str(),
+    scopeVersion: str(),
+    publicationTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,47 +153,23 @@ export const objProviderFlowDefinition = defineObject({
   apiName: "ProviderFlowDefinition",
   displayName: "Provider Flow Definition",
   pluralDisplayName: "Provider Flow Definitions",
-  description: "A declarative flow definition within a provider package that orchestrates staging, submission, and vault operations for scope artifacts.",
+  description: "A declarative flow definition for a network-awai provider such as japanpost-enaiyo or nuro.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     providerSlug: str(),
-    flowEntryPoint: str(),
-    runnerEntryPoint: str(),
-    stagingTestPath: str(),
-    vaultEndpoint: str(),
-    maxRetryCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objAppviewDeployment = defineObject({
-  apiName: "AppviewDeployment",
-  displayName: "Appview Deployment",
-  pluralDisplayName: "Appview Deployments",
-  description: "A deployed SvelteKit application view that serves a specific Yorishiro scope via XRPC endpoints on Cloudflare Workers.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    deploymentSlug: str(),
-    scopeArtifactId: str(),
-    wranglerConfigPath: str(),
-    svelteRoutePath: str(),
-    xrpcServerPath: str(),
-    deployedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    flowVersion: str(),
+    stagingTestPassed: bool(),
+    lastModifiedTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -184,21 +179,49 @@ export const objKotodamaManifest = defineObject({
   apiName: "KotodamaManifest",
   displayName: "Kotodama Manifest",
   pluralDisplayName: "Kotodama Manifests",
-  description: "A JSON-LD manifest file that binds Kotoba S-form definitions to a specific appview deployment, declaring the semantic contract surface.",
+  description: "A Kotoba S-form manifest binding scope artifacts to appview deployments via kotodama.jsonld.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    manifestPath: str(),
-    linkedScopeArtifactId: str(),
-    linkedDeploymentId: str(),
-    contractVersion: str(),
-    lastSyncedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    manifestDigest: str(),
+    sformVersion: str(),
+    syncTimestamp: ts(),
+    manifestValid: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objAppviewDeployment = defineObject({
+  apiName: "AppviewDeployment",
+  displayName: "Appview Deployment",
+  pluralDisplayName: "Appview Deployments",
+  description: "A deployed Svelte/WASM appview instance serving a specific provider flow.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    deploymentSlug: str(),
+    wranglerAccount: str(),
+    deploymentTimestamp: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -208,190 +231,226 @@ export const objVaultAccessRecord = defineObject({
   apiName: "VaultAccessRecord",
   displayName: "Vault Access Record",
   pluralDisplayName: "Vault Access Records",
-  description: "An audit record of a vault access operation performed by a provider flow, tracking credential retrieval and secret materialization events.",
+  description: "An audited record of vault access authorization for provider operations.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    providerSlug: str(),
-    flowDefinitionId: str(),
+    accessSubject: str(),
+    accessScope: str(),
     accessTimestamp: ts(),
-    operationType: str(),
-    isAuthorized: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    accessRevoked: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkScopeHasAppview = defineLink({
-  apiName: "scopeHasAppview",
+export const objKotobaRegistryEntry = defineObject({
+  apiName: "KotobaRegistryEntry",
+  displayName: "Kotoba Registry Entry",
+  pluralDisplayName: "Kotoba Registry Entrys",
+  description: "An entry in the Kotoba registry mapping S-form concepts to ontology object types.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    conceptName: str(),
+    mappedObjectType: str(),
+    registryVersion: str(),
+    entryActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkScopeArtifactBindsManifest = defineLink({
+  apiName: "scopeArtifactBindsManifest",
   one: {
     object: objYorishiroScopeArtifact,
     metadata: {
-      apiName: "appviewDeployments",
-      displayName: "appviewDeployments",
-      pluralDisplayName: "appviewDeployments",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objAppviewDeployment,
-    metadata: {
-      apiName: "servedScopeArtifact",
-      displayName: "servedScopeArtifact",
-      pluralDisplayName: "servedScopeArtifact",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkAppviewHasKotodamaManifest = defineLink({
-  apiName: "appviewHasKotodamaManifest",
-  one: {
-    object: objAppviewDeployment,
-    metadata: {
-      apiName: "kotodamaManifests",
-      displayName: "kotodamaManifests",
-      pluralDisplayName: "kotodamaManifests",
+      apiName: "manifests",
+      displayName: "manifests",
+      pluralDisplayName: "manifests",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objKotodamaManifest,
     metadata: {
-      apiName: "governingDeployment",
-      displayName: "governingDeployment",
-      pluralDisplayName: "governingDeployment",
+      apiName: "boundScopeArtifact",
+      displayName: "boundScopeArtifact",
+      pluralDisplayName: "boundScopeArtifact",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkKotodamaManifestBindsSform = defineLink({
-  apiName: "kotodamaManifestBindsSform",
+export const linkManifestDeploysAppview = defineLink({
+  apiName: "manifestDeploysAppview",
   one: {
     object: objKotodamaManifest,
     metadata: {
-      apiName: "boundSforms",
-      displayName: "boundSforms",
-      pluralDisplayName: "boundSforms",
+      apiName: "deployments",
+      displayName: "deployments",
+      pluralDisplayName: "deployments",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objKotobaRegistryEntry,
+    object: objAppviewDeployment,
     metadata: {
-      apiName: "manifestBinding",
-      displayName: "manifestBinding",
-      pluralDisplayName: "manifestBinding",
+      apiName: "deployedManifest",
+      displayName: "deployedManifest",
+      pluralDisplayName: "deployedManifest",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProviderFlowExecutedBy = defineLink({
-  apiName: "providerFlowExecutedBy",
+export const linkFlowDefinitionDrivesManifest = defineLink({
+  apiName: "flowDefinitionDrivesManifest",
   one: {
     object: objProviderFlowDefinition,
     metadata: {
-      apiName: "vaultAccessRecords",
-      displayName: "vaultAccessRecords",
-      pluralDisplayName: "vaultAccessRecords",
+      apiName: "manifests",
+      displayName: "manifests",
+      pluralDisplayName: "manifests",
       visibility: "NORMAL",
     },
   },
   toMany: {
+    object: objKotodamaManifest,
+    metadata: {
+      apiName: "drivingFlowDefinition",
+      displayName: "drivingFlowDefinition",
+      pluralDisplayName: "drivingFlowDefinition",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkVaultAccessAuthorizesFlow = defineLink({
+  apiName: "vaultAccessAuthorizesFlow",
+  one: {
     object: objVaultAccessRecord,
     metadata: {
-      apiName: "executingFlow",
-      displayName: "executingFlow",
-      pluralDisplayName: "executingFlow",
+      apiName: "authorizedFlows",
+      displayName: "authorizedFlows",
+      pluralDisplayName: "authorizedFlows",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objProviderFlowDefinition,
+    metadata: {
+      apiName: "authorizingAccessRecord",
+      displayName: "authorizingAccessRecord",
+      pluralDisplayName: "authorizingAccessRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProviderFlowTargetsScope = defineLink({
-  apiName: "providerFlowTargetsScope",
+export const linkRegistryEntryMapsScopeArtifact = defineLink({
+  apiName: "registryEntryMapsScopeArtifact",
   one: {
-    object: objProviderFlowDefinition,
+    object: objKotobaRegistryEntry,
     metadata: {
-      apiName: "targetedScopeArtifacts",
-      displayName: "targetedScopeArtifacts",
-      pluralDisplayName: "targetedScopeArtifacts",
+      apiName: "scopeArtifacts",
+      displayName: "scopeArtifacts",
+      pluralDisplayName: "scopeArtifacts",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objYorishiroScopeArtifact,
     metadata: {
-      apiName: "targetingFlow",
-      displayName: "targetingFlow",
-      pluralDisplayName: "targetingFlow",
+      apiName: "mappedRegistryEntry",
+      displayName: "mappedRegistryEntry",
+      pluralDisplayName: "mappedRegistryEntry",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "yorishiroScopeGovernanceToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "yorishiroScopeGovernanceGovernedRecords",
+      displayName: "yorishiroScopeGovernanceGovernedRecords",
+      pluralDisplayName: "yorishiroScopeGovernanceGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objYorishiroScopeArtifact,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "yorishiroScopeGovernanceToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "yorishiroScopeGovernanceDomainItems",
+      displayName: "yorishiroScopeGovernanceDomainItems",
+      pluralDisplayName: "yorishiroScopeGovernanceDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objYorishiroScopeArtifact,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionPublishScopeArtifact = defineCreateObjectAction({
   objectType: objYorishiroScopeArtifact,
   apiName: "publish-scope-artifact",
   displayName: "Publish Scope Artifact",
-  description: "Registers a newly compiled WASM scope artifact, validates its provenance chain, and marks it as active in the registry.",
+  description: "Publishes a compiled WASM scope artifact to the aiueos registry with provenance tracking.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    scopeName: reqStr(),
-    wasmPath: reqStr(),
-    provenancePath: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionValidateKotobaSform = defineCreateObjectAction({
-  objectType: objKotobaRegistryEntry,
-  apiName: "validate-kotoba-sform",
-  displayName: "Validate Kotoba S-Form",
-  description: "Runs the vitest suite against a Kotoba S-form definition to verify type contract integrity and updates the lastValidatedAt timestamp.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    formName: reqStr(),
-    schemaVersion: reqStr(),
-    typeScriptPath: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionDeployAppview = defineCreateObjectAction({
-  objectType: objAppviewDeployment,
-  apiName: "deploy-appview",
-  displayName: "Deploy Appview",
-  description: "Pushes a SvelteKit application view to Cloudflare Workers via wrangler, linking it to its target scope artifact and updating deployment status.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    deploymentSlug: reqStr(),
-    scopeArtifactId: reqStr(),
-    wranglerConfigPath: reqStr(),
+    artifactDigest: reqStr(),
+    scopeVersion: reqStr(),
+    publicationTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -404,13 +463,32 @@ export const actionSyncKotodamaManifest = defineCreateObjectAction({
   objectType: objKotodamaManifest,
   apiName: "sync-kotodama-manifest",
   displayName: "Sync Kotodama Manifest",
-  description: "Re-synchronizes the kotodama.jsonld manifest against the current Kotoba registry and appview deployment state, updating contractVersion if drift is detected.",
+  description: "Synchronizes a kotodama.jsonld manifest with the Kotoba registry and validates S-form conformance.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    manifestPath: reqStr(),
-    linkedScopeArtifactId: reqStr(),
-    linkedDeploymentId: reqStr(),
+    manifestDigest: reqStr(),
+    sformVersion: reqStr(),
+    syncTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionDeployAppview = defineCreateObjectAction({
+  objectType: objAppviewDeployment,
+  apiName: "deploy-appview",
+  displayName: "Deploy Appview",
+  description: "Deploys a Svelte/WASM appview to Cloudflare Workers via Wrangler.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    deploymentSlug: reqStr(),
+    wranglerAccount: reqStr(),
+    deploymentTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -423,13 +501,32 @@ export const actionAuthorizeVaultAccess = defineCreateObjectAction({
   objectType: objVaultAccessRecord,
   apiName: "authorize-vault-access",
   displayName: "Authorize Vault Access",
-  description: "Evaluates vault policy for a provider flow's credential request and records the authorization decision with timestamp.",
+  description: "Grants or revokes vault access for a provider flow operation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    providerSlug: reqStr(),
-    flowDefinitionId: reqStr(),
+    accessSubject: reqStr(),
+    accessScope: reqStr(),
     accessTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionValidateKotobaSform = defineCreateObjectAction({
+  objectType: objKotodamaManifest,
+  apiName: "validate-kotoba-sform",
+  displayName: "Validate Kotoba S-Form",
+  description: "Runs Kotoba S-form validation against a manifest to ensure ontology conformance.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    manifestDigest: reqStr(),
+    sformVersion: reqStr(),
+    syncTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

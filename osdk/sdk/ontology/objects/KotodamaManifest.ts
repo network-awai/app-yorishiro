@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { YorishiroScopeArtifact } from './YorishiroScopeArtifact.js';
 import type { AppviewDeployment } from './AppviewDeployment.js';
-import type { KotobaRegistryEntry } from './KotobaRegistryEntry.js';
+import type { ProviderFlowDefinition } from './ProviderFlowDefinition.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +19,34 @@ import type {
 
 export namespace KotodamaManifest {
   export type PropertyKeys =
-    | 'contractVersion'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastSyncedAt'
-    | 'linkedDeploymentId'
-    | 'linkedScopeArtifactId'
-    | 'manifestPath'
+    | 'manifestDigest'
+    | 'manifestValid'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sformVersion'
+    | 'syncTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly boundSforms: KotobaRegistryEntry.ObjectSet;
-    readonly governingDeployment: $SingleLinkAccessor<AppviewDeployment>;
+    readonly boundScopeArtifact: $SingleLinkAccessor<YorishiroScopeArtifact>;
+    readonly deployments: AppviewDeployment.ObjectSet;
+    readonly drivingFlowDefinition: $SingleLinkAccessor<ProviderFlowDefinition>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContractVersion'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contractVersion: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +80,39 @@ export namespace KotodamaManifest {
     /**
      *   property status: active
      *
-     *   display name: 'LastSyncedAt'
+     *   display name: 'ManifestDigest'
      */
-    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
+    readonly manifestDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LinkedDeploymentId'
+     *   display name: 'ManifestValid'
      */
-    readonly linkedDeploymentId: $PropType['string'] | undefined;
+    readonly manifestValid: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LinkedScopeArtifactId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly linkedScopeArtifactId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestPath'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly manifestPath: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SformVersion'
+     */
+    readonly sformVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SyncTimestamp'
+     */
+    readonly syncTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +155,7 @@ export interface KotodamaManifest extends $ObjectTypeDefinition {
     strictProps: KotodamaManifest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotodamaManifest';
-    description: 'A JSON-LD manifest file that binds Kotoba S-form definitions to a specific appview deployment, declaring the semantic contract surface.';
+    description: 'A Kotoba S-form manifest binding scope artifacts to appview deployments via kotodama.jsonld.';
     displayName: 'Kotodama Manifest';
     icon: {
       type: 'blueprint';
@@ -148,14 +164,15 @@ export interface KotodamaManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      boundSforms: $ObjectMetadata.Link<KotobaRegistryEntry, true>;
-      governingDeployment: $ObjectMetadata.Link<AppviewDeployment, false>;
+      boundScopeArtifact: $ObjectMetadata.Link<YorishiroScopeArtifact, false>;
+      deployments: $ObjectMetadata.Link<AppviewDeployment, true>;
+      drivingFlowDefinition: $ObjectMetadata.Link<ProviderFlowDefinition, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +181,9 @@ export interface KotodamaManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContractVersion'
+       *   display name: 'CanonicalTargetId'
        */
-      contractVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,39 @@ export interface KotodamaManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastSyncedAt'
+       *   display name: 'ManifestDigest'
        */
-      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      manifestDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LinkedDeploymentId'
+       *   display name: 'ManifestValid'
        */
-      linkedDeploymentId: $PropertyDef<'string', 'nullable', 'single'>;
+      manifestValid: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LinkedScopeArtifactId'
+       *   display name: 'OntologyVerificationState'
        */
-      linkedScopeArtifactId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestPath'
+       *   display name: 'RepositoryAnchorId'
        */
-      manifestPath: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SformVersion'
+       */
+      sformVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SyncTimestamp'
+       */
+      syncTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
