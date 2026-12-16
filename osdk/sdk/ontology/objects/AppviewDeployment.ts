@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { YorishiroScopeArtifact } from './YorishiroScopeArtifact.js';
 import type { KotodamaManifest } from './KotodamaManifest.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,26 +17,32 @@ import type {
 
 export namespace AppviewDeployment {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deployedAt'
     | 'deploymentSlug'
+    | 'deploymentTimestamp'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'scopeArtifactId'
-    | 'svelteRoutePath'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'wranglerConfigPath'
-    | 'xrpcServerPath';
+    | 'wranglerAccount';
 
   export interface Links {
-    readonly kotodamaManifests: KotodamaManifest.ObjectSet;
-    readonly servedScopeArtifact: $SingleLinkAccessor<YorishiroScopeArtifact>;
+    readonly deployedManifest: $SingleLinkAccessor<KotodamaManifest>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,15 +52,15 @@ export namespace AppviewDeployment {
     /**
      *   property status: active
      *
-     *   display name: 'DeployedAt'
-     */
-    readonly deployedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'DeploymentSlug'
      */
     readonly deploymentSlug: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeploymentTimestamp'
+     */
+    readonly deploymentTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -83,15 +88,21 @@ export namespace AppviewDeployment {
     /**
      *   property status: active
      *
-     *   display name: 'ScopeArtifactId'
+     *   display name: 'IsActive'
      */
-    readonly scopeArtifactId: $PropType['string'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SvelteRoutePath'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly svelteRoutePath: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,15 +118,9 @@ export namespace AppviewDeployment {
     /**
      *   property status: active
      *
-     *   display name: 'WranglerConfigPath'
+     *   display name: 'WranglerAccount'
      */
-    readonly wranglerConfigPath: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'XrpcServerPath'
-     */
-    readonly xrpcServerPath: $PropType['string'] | undefined;
+    readonly wranglerAccount: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -146,7 +151,7 @@ export interface AppviewDeployment extends $ObjectTypeDefinition {
     strictProps: AppviewDeployment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AppviewDeployment';
-    description: 'A deployed SvelteKit application view that serves a specific Yorishiro scope via XRPC endpoints on Cloudflare Workers.';
+    description: 'A deployed Svelte/WASM appview instance serving a specific provider flow.';
     displayName: 'Appview Deployment';
     icon: {
       type: 'blueprint';
@@ -155,19 +160,24 @@ export interface AppviewDeployment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      kotodamaManifests: $ObjectMetadata.Link<KotodamaManifest, true>;
-      servedScopeArtifact: $ObjectMetadata.Link<YorishiroScopeArtifact, false>;
+      deployedManifest: $ObjectMetadata.Link<KotodamaManifest, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,15 +187,15 @@ export interface AppviewDeployment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeployedAt'
-       */
-      deployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'DeploymentSlug'
        */
       deploymentSlug: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeploymentTimestamp'
+       */
+      deploymentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,15 +223,21 @@ export interface AppviewDeployment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ScopeArtifactId'
+       *   display name: 'IsActive'
        */
-      scopeArtifactId: $PropertyDef<'string', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SvelteRoutePath'
+       *   display name: 'OntologyVerificationState'
        */
-      svelteRoutePath: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,15 +253,9 @@ export interface AppviewDeployment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WranglerConfigPath'
+       *   display name: 'WranglerAccount'
        */
-      wranglerConfigPath: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'XrpcServerPath'
-       */
-      xrpcServerPath: $PropertyDef<'string', 'nullable', 'single'>;
+      wranglerAccount: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.AppviewDeployment';
     status: 'ACTIVE';

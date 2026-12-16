@@ -11,11 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace authorizeVaultAccess {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    accessRevoked: {
+      displayName: 'AccessRevoked';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    accessScope: {
+      displayName: 'AccessScope';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    accessSubject: {
+      displayName: 'AccessSubject';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     accessTimestamp: {
       displayName: 'AccessTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,34 +65,22 @@ export namespace authorizeVaultAccess {
       nullable: false;
       type: 'string';
     };
-    flowDefinitionId: {
-      displayName: 'FlowDefinitionId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isAuthorized: {
-      displayName: 'IsAuthorized';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    operationType: {
-      displayName: 'OperationType';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    providerSlug: {
-      displayName: 'ProviderSlug';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +98,18 @@ export namespace authorizeVaultAccess {
   };
 
   /**
-   * Evaluates vault policy for a provider flow's credential request and records the authorization decision with timestamp.
+   * Grants or revokes vault access for a provider flow operation.
    */
   export interface Params {
+    readonly accessRevoked?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly accessScope: ActionParam.PrimitiveType<'string'>;
+
+    readonly accessSubject: ActionParam.PrimitiveType<'string'>;
+
     readonly accessTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +119,11 @@ export namespace authorizeVaultAccess {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly flowDefinitionId: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAuthorized?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly operationType?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly providerSlug: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace authorizeVaultAccess {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Evaluates vault policy for a provider flow's credential request and records the authorization decision with timestamp.
+     * Grants or revokes vault access for a provider flow operation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: authorizeVaultAccess.Params,
@@ -132,29 +148,31 @@ export namespace authorizeVaultAccess {
 }
 
 /**
- * Evaluates vault policy for a provider flow's credential request and records the authorization decision with timestamp.
+ * Grants or revokes vault access for a provider flow operation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [accessRevoked]
+ * @param {ActionParam.PrimitiveType<"string">} accessScope
+ * @param {ActionParam.PrimitiveType<"string">} accessSubject
  * @param {ActionParam.PrimitiveType<"timestamp">} accessTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} flowDefinitionId
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAuthorized]
- * @param {ActionParam.PrimitiveType<"string">} [operationType]
- * @param {ActionParam.PrimitiveType<"string">} providerSlug
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface authorizeVaultAccess extends ActionDefinition<authorizeVaultAccess.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'authorizeVaultAccess';
-    description: "Evaluates vault policy for a provider flow's credential request and records the authorization decision with timestamp.";
+    description: 'Grants or revokes vault access for a provider flow operation.';
     displayName: 'Authorize Vault Access';
     modifiedEntities: {
       VaultAccessRecord: {

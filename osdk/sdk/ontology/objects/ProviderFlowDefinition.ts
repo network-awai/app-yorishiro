@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { KotodamaManifest } from './KotodamaManifest.js';
 import type { VaultAccessRecord } from './VaultAccessRecord.js';
-import type { YorishiroScopeArtifact } from './YorishiroScopeArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +18,33 @@ import type {
 
 export namespace ProviderFlowDefinition {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'flowEntryPoint'
+    | 'flowVersion'
     | 'governanceStatus'
-    | 'maxRetryCount'
+    | 'lastModifiedTimestamp'
+    | 'ontologyVerificationState'
     | 'providerSlug'
-    | 'runnerEntryPoint'
-    | 'stagingTestPath'
+    | 'repositoryAnchorId'
+    | 'stagingTestPassed'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'vaultEndpoint';
+    | 'validationDigest';
 
   export interface Links {
-    readonly targetedScopeArtifacts: YorishiroScopeArtifact.ObjectSet;
-    readonly vaultAccessRecords: VaultAccessRecord.ObjectSet;
+    readonly authorizingAccessRecord: $SingleLinkAccessor<VaultAccessRecord>;
+    readonly manifests: KotodamaManifest.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,9 +72,9 @@ export namespace ProviderFlowDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'FlowEntryPoint'
+     *   display name: 'FlowVersion'
      */
-    readonly flowEntryPoint: $PropType['string'] | undefined;
+    readonly flowVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,9 +84,15 @@ export namespace ProviderFlowDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'MaxRetryCount'
+     *   display name: 'LastModifiedTimestamp'
      */
-    readonly maxRetryCount: $PropType['integer'] | undefined;
+    readonly lastModifiedTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,15 +102,15 @@ export namespace ProviderFlowDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'RunnerEntryPoint'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runnerEntryPoint: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StagingTestPath'
+     *   display name: 'StagingTestPassed'
      */
-    readonly stagingTestPath: $PropType['string'] | undefined;
+    readonly stagingTestPassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -110,12 +123,6 @@ export namespace ProviderFlowDefinition {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VaultEndpoint'
-     */
-    readonly vaultEndpoint: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -146,7 +153,7 @@ export interface ProviderFlowDefinition extends $ObjectTypeDefinition {
     strictProps: ProviderFlowDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProviderFlowDefinition';
-    description: 'A declarative flow definition within a provider package that orchestrates staging, submission, and vault operations for scope artifacts.';
+    description: 'A declarative flow definition for a network-awai provider such as japanpost-enaiyo or nuro.';
     displayName: 'Provider Flow Definition';
     icon: {
       type: 'blueprint';
@@ -155,19 +162,25 @@ export interface ProviderFlowDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      targetedScopeArtifacts: $ObjectMetadata.Link<YorishiroScopeArtifact, true>;
-      vaultAccessRecords: $ObjectMetadata.Link<VaultAccessRecord, true>;
+      authorizingAccessRecord: $ObjectMetadata.Link<VaultAccessRecord, false>;
+      manifests: $ObjectMetadata.Link<KotodamaManifest, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,9 +208,9 @@ export interface ProviderFlowDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FlowEntryPoint'
+       *   display name: 'FlowVersion'
        */
-      flowEntryPoint: $PropertyDef<'string', 'nullable', 'single'>;
+      flowVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,9 +220,15 @@ export interface ProviderFlowDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaxRetryCount'
+       *   display name: 'LastModifiedTimestamp'
        */
-      maxRetryCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      lastModifiedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,15 +238,15 @@ export interface ProviderFlowDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RunnerEntryPoint'
+       *   display name: 'RepositoryAnchorId'
        */
-      runnerEntryPoint: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StagingTestPath'
+       *   display name: 'StagingTestPassed'
        */
-      stagingTestPath: $PropertyDef<'string', 'nullable', 'single'>;
+      stagingTestPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,12 +259,6 @@ export interface ProviderFlowDefinition extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VaultEndpoint'
-       */
-      vaultEndpoint: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ProviderFlowDefinition';
     status: 'ACTIVE';

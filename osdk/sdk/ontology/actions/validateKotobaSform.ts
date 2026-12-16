@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateKotobaSform {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,47 +41,47 @@ export namespace validateKotobaSform {
       nullable: false;
       type: 'string';
     };
-    formName: {
-      displayName: 'FormName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isDeprecated: {
-      displayName: 'IsDeprecated';
+    manifestDigest: {
+      displayName: 'ManifestDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    manifestValid: {
+      displayName: 'ManifestValid';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    lastValidatedAt: {
-      displayName: 'LastValidatedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sformVersion: {
+      displayName: 'SformVersion';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    syncTimestamp: {
+      displayName: 'SyncTimestamp';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
-    };
-    registryPath: {
-      displayName: 'RegistryPath';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    schemaVersion: {
-      displayName: 'SchemaVersion';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    typeScriptPath: {
-      displayName: 'TypeScriptPath';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +98,11 @@ export namespace validateKotobaSform {
   };
 
   /**
-   * Runs the vitest suite against a Kotoba S-form definition to verify type contract integrity and updates the lastValidatedAt timestamp.
+   * Runs Kotoba S-form validation against a manifest to ensure ontology conformance.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,19 +111,19 @@ export namespace validateKotobaSform {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly formName: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDeprecated?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly manifestDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastValidatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly manifestValid?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly registryPath?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly schemaVersion: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly typeScriptPath: ActionParam.PrimitiveType<'string'>;
+    readonly sformVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly syncTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace validateKotobaSform {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs the vitest suite against a Kotoba S-form definition to verify type contract integrity and updates the lastValidatedAt timestamp.
+     * Runs Kotoba S-form validation against a manifest to ensure ontology conformance.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateKotobaSform.Params,
@@ -140,33 +148,34 @@ export namespace validateKotobaSform {
 }
 
 /**
- * Runs the vitest suite against a Kotoba S-form definition to verify type contract integrity and updates the lastValidatedAt timestamp.
+ * Runs Kotoba S-form validation against a manifest to ensure ontology conformance.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} formName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDeprecated]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastValidatedAt]
- * @param {ActionParam.PrimitiveType<"string">} [registryPath]
- * @param {ActionParam.PrimitiveType<"string">} schemaVersion
- * @param {ActionParam.PrimitiveType<"string">} typeScriptPath
+ * @param {ActionParam.PrimitiveType<"string">} manifestDigest
+ * @param {ActionParam.PrimitiveType<"boolean">} [manifestValid]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sformVersion
+ * @param {ActionParam.PrimitiveType<"timestamp">} syncTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface validateKotobaSform extends ActionDefinition<validateKotobaSform.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateKotobaSform';
-    description: 'Runs the vitest suite against a Kotoba S-form definition to verify type contract integrity and updates the lastValidatedAt timestamp.';
+    description: 'Runs Kotoba S-form validation against a manifest to ensure ontology conformance.';
     displayName: 'Validate Kotoba S-Form';
     modifiedEntities: {
-      KotobaRegistryEntry: {
+      KotodamaManifest: {
         created: true;
         modified: false;
       };

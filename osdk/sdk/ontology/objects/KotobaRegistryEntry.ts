@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KotodamaManifest } from './KotodamaManifest.js';
+import type { YorishiroScopeArtifact } from './YorishiroScopeArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +17,38 @@ import type {
 
 export namespace KotobaRegistryEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptName'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'entryActive'
     | 'executionMode'
-    | 'formName'
     | 'governanceStatus'
-    | 'isDeprecated'
-    | 'lastValidatedAt'
-    | 'registryPath'
-    | 'schemaVersion'
-    | 'typeScriptPath'
+    | 'mappedObjectType'
+    | 'ontologyVerificationState'
+    | 'registryVersion'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly manifestBinding: $SingleLinkAccessor<KotodamaManifest>;
+    readonly scopeArtifacts: YorishiroScopeArtifact.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptName'
+     */
+    readonly conceptName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +70,15 @@ export namespace KotobaRegistryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntryActive'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entryActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FormName'
+     *   display name: 'ExecutionMode'
      */
-    readonly formName: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +88,27 @@ export namespace KotobaRegistryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsDeprecated'
+     *   display name: 'MappedObjectType'
      */
-    readonly isDeprecated: $PropType['boolean'] | undefined;
+    readonly mappedObjectType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastValidatedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastValidatedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistryPath'
+     *   display name: 'RegistryVersion'
      */
-    readonly registryPath: $PropType['string'] | undefined;
+    readonly registryVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SchemaVersion'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly schemaVersion: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TypeScriptPath'
-     */
-    readonly typeScriptPath: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,8 +151,8 @@ export interface KotobaRegistryEntry extends $ObjectTypeDefinition {
     strictProps: KotobaRegistryEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaRegistryEntry';
-    description: 'A Kotoba S-form definition registered in the kotoba package, mapping domain concepts to typed schema contracts.';
-    displayName: 'Kotoba S-Form Registry Entry';
+    description: 'An entry in the Kotoba registry mapping S-form concepts to ontology object types.';
+    displayName: 'Kotoba Registry Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,30 @@ export interface KotobaRegistryEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      manifestBinding: $ObjectMetadata.Link<KotodamaManifest, false>;
+      scopeArtifacts: $ObjectMetadata.Link<YorishiroScopeArtifact, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptName'
+       */
+      conceptName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +205,15 @@ export interface KotobaRegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntryActive'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entryActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FormName'
+       *   display name: 'ExecutionMode'
        */
-      formName: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +223,27 @@ export interface KotobaRegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDeprecated'
+       *   display name: 'MappedObjectType'
        */
-      isDeprecated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappedObjectType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastValidatedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastValidatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistryPath'
+       *   display name: 'RegistryVersion'
        */
-      registryPath: $PropertyDef<'string', 'nullable', 'single'>;
+      registryVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SchemaVersion'
+       *   display name: 'RepositoryAnchorId'
        */
-      schemaVersion: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TypeScriptPath'
-       */
-      typeScriptPath: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

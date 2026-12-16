@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishScopeArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    compiledAt: {
-      displayName: 'CompiledAt';
+    artifactDigest: {
+      displayName: 'ArtifactDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,26 +53,26 @@ export namespace publishScopeArtifact {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    provenancePath: {
-      displayName: 'ProvenancePath';
+    publicationTimestamp: {
+      displayName: 'PublicationTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
-    publicationPath: {
-      displayName: 'PublicationPath';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    scopeName: {
-      displayName: 'ScopeName';
+    scopeVersion: {
+      displayName: 'ScopeVersion';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -83,19 +89,15 @@ export namespace publishScopeArtifact {
       nullable: false;
       type: 'string';
     };
-    wasmPath: {
-      displayName: 'WasmPath';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Registers a newly compiled WASM scope artifact, validates its provenance chain, and marks it as active in the registry.
+   * Publishes a compiled WASM scope artifact to the aiueos registry with provenance tracking.
    */
   export interface Params {
-    readonly compiledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly artifactDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,25 +109,23 @@ export namespace publishScopeArtifact {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly provenancePath: ActionParam.PrimitiveType<'string'>;
+    readonly publicationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly publicationPath?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scopeName: ActionParam.PrimitiveType<'string'>;
+    readonly scopeVersion: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly wasmPath: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a newly compiled WASM scope artifact, validates its provenance chain, and marks it as active in the registry.
+     * Publishes a compiled WASM scope artifact to the aiueos registry with provenance tracking.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishScopeArtifact.Params,
@@ -140,30 +140,30 @@ export namespace publishScopeArtifact {
 }
 
 /**
- * Registers a newly compiled WASM scope artifact, validates its provenance chain, and marks it as active in the registry.
+ * Publishes a compiled WASM scope artifact to the aiueos registry with provenance tracking.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [compiledAt]
+ * @param {ActionParam.PrimitiveType<"string">} artifactDigest
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} provenancePath
- * @param {ActionParam.PrimitiveType<"string">} [publicationPath]
- * @param {ActionParam.PrimitiveType<"string">} scopeName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} publicationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} scopeVersion
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} wasmPath
  */
 export interface publishScopeArtifact extends ActionDefinition<publishScopeArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishScopeArtifact';
-    description: 'Registers a newly compiled WASM scope artifact, validates its provenance chain, and marks it as active in the registry.';
+    description: 'Publishes a compiled WASM scope artifact to the aiueos registry with provenance tracking.';
     displayName: 'Publish Scope Artifact';
     modifiedEntities: {
       YorishiroScopeArtifact: {
